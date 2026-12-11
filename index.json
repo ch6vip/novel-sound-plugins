@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T14:07:13Z",
+  "updatedAt": "2026-12-11T14:07:44Z",
   "plugins": [
     {
       "id": "org.fqapp.novel_official",
@@ -24,8 +24,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.novel_official.zip",
-      "sha256": "706cc62ae0515d0647e8d20ca43614bf35a54c6aaae752231926662d37f632d7",
-      "size": 118216
+      "sha256": "a7ba902d6e987c58e77d99d1db4fd0f5a2990ce3d71f609553e11d810e878fe9",
+      "size": 118956
     },
     {
       "id": "org.fqapp.short_drama_discover",
@@ -46,8 +46,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.short_drama_discover.zip",
-      "sha256": "db46413fcd7eb036828ad5dc6bb3f359e0da95667c1ef576ba424f4b1dfc4280",
-      "size": 122246
+      "sha256": "16be4c13f7f05d9401930f09de0b1e233f593828131879a7ae2c04149cdae612",
+      "size": 123746
     }
   ]
 }
