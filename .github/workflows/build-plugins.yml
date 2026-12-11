@@ -1,0 +1,55 @@
+name: Build & Publish Plugins
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/**'
+      - 'scripts/build_all.py'
+      - '.github/workflows/build-plugins.yml'
+  pull_request:
+    paths:
+      - 'plugins/**'
+      - 'scripts/build_all.py'
+      - '.github/workflows/build-plugins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install wasm32-wasip1 target
+        run: rustup target add wasm32-wasip1
+
+      - name: Build all plugins and update index.json
+        run: python3 scripts/build_all.py
+
+      - name: Verify index.json and dist/*.zip SHA-256
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          index = json.loads(pathlib.Path("index.json").read_text(encoding="utf-8"))
+          assert index["plugins"], "index.json must not be empty"
+          for item in index["plugins"]:
+              z = pathlib.Path("dist") / f"{item['id']}.zip"
+              assert z.is_file(), f"missing {z}"
+              actual = hashlib.sha256(z.read_bytes()).hexdigest()
+              assert actual == item["sha256"], f"sha256 mismatch for {z}"
+              print(f"Verified {item['id']} v{item['version']} ({actual})")
+          PY
+
+      - name: Commit updated dist/ and index.json on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/ index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ci): update built plugin zips and index.json [skip ci]"
+            git push
+          fi

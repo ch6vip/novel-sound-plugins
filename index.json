@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11T12:40:43Z",
+  "plugins": [
+    {
+      "id": "org.fqapp.short_drama_discover",
+      "name": "短剧题材发现",
+      "author": "fqapp",
+      "version": "1.0.0",
+      "description": "通过核心代签拉取上游真实短剧题材目录数据（支持 8 维筛选键与维度过滤）",
+      "apiVersion": "1.0",
+      "tier": "official",
+      "capabilities": [
+        "discover"
+      ],
+      "permissions": {
+        "httpHosts": [],
+        "signedRequestHosts": [
+          "api5-normal-sinfonlineb.fqnovel.com"
+        ],
+        "storage": true
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.short_drama_discover.zip",
+      "sha256": "db46413fcd7eb036828ad5dc6bb3f359e0da95667c1ef576ba424f4b1dfc4280",
+      "size": 122246
+    }
+  ]
+}
