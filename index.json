@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T12:40:43Z",
+  "updatedAt": "2026-12-11T12:41:46Z",
   "plugins": [
     {
       "id": "org.fqapp.short_drama_discover",
@@ -21,8 +21,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.short_drama_discover.zip",
-      "sha256": "db46413fcd7eb036828ad5dc6bb3f359e0da95667c1ef576ba424f4b1dfc4280",
-      "size": 122246
+      "sha256": "16be4c13f7f05d9401930f09de0b1e233f593828131879a7ae2c04149cdae612",
+      "size": 123746
     }
   ]
 }
