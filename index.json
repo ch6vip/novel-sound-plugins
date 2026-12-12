@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T14:51:32Z",
+  "updatedAt": "2026-12-12T14:57:21Z",
   "plugins": [
     {
       "id": "org.fqapp.audio_official",
@@ -25,8 +25,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.audio_official.zip",
-      "sha256": "42e872067523953b447f0ba8a2651ae65af62bc54f0cf5d98d9e6ed197894169",
-      "size": 96970
+      "sha256": "61b5a116ec953b6f562f346b05d928fec7fd43de0d51683dd23d0cc555f05a83",
+      "size": 97153
     },
     {
       "id": "org.fqapp.comic_official",
@@ -51,8 +51,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.comic_official.zip",
-      "sha256": "167ac5d52633afc67ff38cae88426213f43a65b92bf0fd4f94b422671e810fc8",
-      "size": 96918
+      "sha256": "a99d9f389b6c0cdb4f36598b7fb2f4ae16e730ba0b53770c1169923ee6c05e8a",
+      "size": 97101
     },
     {
       "id": "org.fqapp.motion_comic_official",
@@ -76,8 +76,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.motion_comic_official.zip",
-      "sha256": "65351b711a89619f8b261df5944794375bf6f49641d58e1574996c0dfd6cc371",
-      "size": 92348
+      "sha256": "605cf3b5c5eea8baa3c4d43ae76d3ee3be9a1f86f0af73415b8df85e6edca626",
+      "size": 92538
     },
     {
       "id": "org.fqapp.novel_official",
@@ -110,8 +110,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.novel_official.zip",
-      "sha256": "70b815a8dd4e2c2e11dbba7236c4d6ca9c93d3e89ea2a7566c676dd7b35ce816",
-      "size": 127821
+      "sha256": "af6393e83afd119c41bab07d4dc15db53112d142650d094b18bed143aaddcd98",
+      "size": 128558
     },
     {
       "id": "org.fqapp.short_drama_discover",
@@ -134,8 +134,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.short_drama_discover.zip",
-      "sha256": "800e8fa5ce68a04c7fe54ef27c475880fc2d0bba8279eb6c3e7763c2fff23132",
-      "size": 122374
+      "sha256": "323611efda307412af9f7a5c97ab40a9068482b2d31e49565d4a75d7e71e074d",
+      "size": 123874
     }
   ]
 }
