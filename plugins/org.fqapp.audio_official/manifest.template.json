@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "apiVersion": "1.0",
+  "id": "org.fqapp.audio_official",
+  "name": "官方听书书源",
+  "version": "1.0.0",
+  "description": "官方听书示例插件：通过核心代签提供听书频道首页、详情与目录（未声明漫画/短剧/榜单能力，便于验证能力降级）",
+  "author": "fqapp",
+  "publisher": "official:org.fqapp",
+  "tier": "official",
+  "entry": "plugin.wasm",
+  "capabilities": ["home", "audio", "detail", "chapters"],
+  "permissions": {
+    "httpHosts": [],
+    "signedRequestHosts": ["api5-normal-sinfonlineb.fqnovel.com"],
+    "storage": true
+  }
+}

@@ -1,20 +1,106 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T14:07:44Z",
+  "updatedAt": "2026-12-12T14:51:32Z",
   "plugins": [
     {
-      "id": "org.fqapp.novel_official",
-      "name": "官方小说全链书源",
+      "id": "org.fqapp.audio_official",
+      "name": "官方听书书源",
       "author": "fqapp",
+      "publisher": "official:org.fqapp",
       "version": "1.0.0",
-      "description": "通过核心代签提供小说搜索、详情、章节目录与正文阅读全链路真实上游数据",
+      "description": "官方听书示例插件：通过核心代签提供听书频道首页、详情与目录（未声明漫画/短剧/榜单能力，便于验证能力降级）",
       "apiVersion": "1.0",
       "tier": "official",
       "capabilities": [
+        "home",
+        "audio",
+        "detail",
+        "chapters"
+      ],
+      "permissions": {
+        "httpHosts": [],
+        "signedRequestHosts": [
+          "api5-normal-sinfonlineb.fqnovel.com"
+        ],
+        "storage": true
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.audio_official.zip",
+      "sha256": "42e872067523953b447f0ba8a2651ae65af62bc54f0cf5d98d9e6ed197894169",
+      "size": 96970
+    },
+    {
+      "id": "org.fqapp.comic_official",
+      "name": "官方漫画书源",
+      "author": "fqapp",
+      "publisher": "official:org.fqapp",
+      "version": "1.0.0",
+      "description": "官方漫画示例插件：通过核心代签提供漫画频道首页、详情与目录（tab_type=9）",
+      "apiVersion": "1.0",
+      "tier": "official",
+      "capabilities": [
+        "home",
+        "comic",
+        "detail",
+        "chapters"
+      ],
+      "permissions": {
+        "httpHosts": [],
+        "signedRequestHosts": [
+          "api5-normal-sinfonlineb.fqnovel.com"
+        ],
+        "storage": true
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.comic_official.zip",
+      "sha256": "167ac5d52633afc67ff38cae88426213f43a65b92bf0fd4f94b422671e810fc8",
+      "size": 96918
+    },
+    {
+      "id": "org.fqapp.motion_comic_official",
+      "name": "官方漫剧书源",
+      "author": "fqapp",
+      "publisher": "official:org.fqapp",
+      "version": "1.0.0",
+      "description": "官方漫剧示例插件：通过核心代签提供漫剧频道首页与详情（tab_type=24）",
+      "apiVersion": "1.0",
+      "tier": "official",
+      "capabilities": [
+        "home",
+        "motion_comic",
+        "detail"
+      ],
+      "permissions": {
+        "httpHosts": [],
+        "signedRequestHosts": [
+          "api5-normal-sinfonlineb.fqnovel.com"
+        ],
+        "storage": true
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.motion_comic_official.zip",
+      "sha256": "65351b711a89619f8b261df5944794375bf6f49641d58e1574996c0dfd6cc371",
+      "size": 92348
+    },
+    {
+      "id": "org.fqapp.novel_official",
+      "name": "官方全媒体书源",
+      "author": "fqapp",
+      "publisher": "official:org.fqapp",
+      "version": "1.2.0",
+      "description": "通过核心代签提供小说/听书/短剧/漫剧/漫画五类频道及首页/搜索/分类/榜单/详情/目录/正文/评论全链路真实上游数据",
+      "apiVersion": "1.0",
+      "tier": "official",
+      "capabilities": [
+        "home",
         "search",
+        "categories",
+        "rankings",
         "detail",
         "chapters",
-        "content"
+        "content",
+        "bookReviews",
+        "audio",
+        "drama",
+        "motion_comic",
+        "comic"
       ],
       "permissions": {
         "httpHosts": [],
@@ -24,19 +110,21 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.novel_official.zip",
-      "sha256": "a7ba902d6e987c58e77d99d1db4fd0f5a2990ce3d71f609553e11d810e878fe9",
-      "size": 118956
+      "sha256": "70b815a8dd4e2c2e11dbba7236c4d6ca9c93d3e89ea2a7566c676dd7b35ce816",
+      "size": 127821
     },
     {
       "id": "org.fqapp.short_drama_discover",
       "name": "短剧题材发现",
       "author": "fqapp",
-      "version": "1.0.0",
-      "description": "通过核心代签拉取上游真实短剧题材目录数据（支持 8 维筛选键与维度过滤）",
+      "publisher": "official:org.fqapp",
+      "version": "1.1.0",
+      "description": "通过核心代签拉取上游真实短剧题材目录数据（支持 8 维筛选键与维度过滤；未声明搜索/榜单/评论/漫画能力，用于演示能力明确降级）",
       "apiVersion": "1.0",
       "tier": "official",
       "capabilities": [
-        "discover"
+        "discover",
+        "drama"
       ],
       "permissions": {
         "httpHosts": [],
@@ -46,8 +134,8 @@
         "storage": true
       },
       "downloadUrl": "https://raw.githubusercontent.com/ch6vip/novel-sound-plugins/main/dist/org.fqapp.short_drama_discover.zip",
-      "sha256": "16be4c13f7f05d9401930f09de0b1e233f593828131879a7ae2c04149cdae612",
-      "size": 123746
+      "sha256": "800e8fa5ce68a04c7fe54ef27c475880fc2d0bba8279eb6c3e7763c2fff23132",
+      "size": 122374
     }
   ]
 }

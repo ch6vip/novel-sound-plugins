@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Build every plugin under plugins/<id>/, package dist/<id>.zip, and update index.json."""
+"""Build every plugin under plugins/<id>/, package dist/<id>.zip, and update index.json.
+
+Optional Ed25519 signing (for official/publisher badge only; third-party plugins
+do not require a signature to install):
+    python scripts/build_all.py --sign-key /path/to/ed25519.pem
+"""
+import argparse
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -18,7 +26,30 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def build_plugin(plugin_dir: pathlib.Path) -> dict:
+def sign_manifest_ed25519(manifest_bytes: bytes, key_path: pathlib.Path) -> bytes:
+    with tempfile.TemporaryDirectory() as td:
+        in_path = pathlib.Path(td) / "manifest.json"
+        sig_path = pathlib.Path(td) / "manifest.sig"
+        in_path.write_bytes(manifest_bytes)
+        subprocess.run(
+            [
+                "openssl",
+                "pkeyutl",
+                "-sign",
+                "-inkey",
+                str(key_path),
+                "-rawin",
+                "-in",
+                str(in_path),
+                "-out",
+                str(sig_path),
+            ],
+            check=True,
+        )
+        return sig_path.read_bytes()
+
+
+def build_plugin(plugin_dir: pathlib.Path, sign_key: pathlib.Path | None) -> dict:
     tpl_path = plugin_dir / "manifest.template.json"
     if not tpl_path.is_file():
         raise RuntimeError(f"Missing manifest.template.json in {plugin_dir}")
@@ -44,11 +75,16 @@ def build_plugin(plugin_dir: pathlib.Path) -> dict:
     manifest["sha256"] = wasm_sha
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
+    sig_bytes = sign_manifest_ed25519(manifest_bytes, sign_key) if sign_key else None
+
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     zip_path = DIST_DIR / f"{plugin_id}.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zinfo_m = zipfile.ZipInfo("manifest.json", date_time=(2026, 1, 1, 0, 0, 0))
         zf.writestr(zinfo_m, manifest_bytes)
+        if sig_bytes is not None:
+            zinfo_s = zipfile.ZipInfo("manifest.sig", date_time=(2026, 1, 1, 0, 0, 0))
+            zf.writestr(zinfo_s, sig_bytes)
         zinfo_w = zipfile.ZipInfo(manifest["entry"], date_time=(2026, 1, 1, 0, 0, 0))
         zf.writestr(zinfo_w, wasm_bytes)
 
@@ -60,6 +96,7 @@ def build_plugin(plugin_dir: pathlib.Path) -> dict:
         "id": plugin_id,
         "name": manifest["name"],
         "author": manifest["author"],
+        "publisher": manifest.get("publisher", "unsigned"),
         "version": manifest["version"],
         "description": manifest.get("description", ""),
         "apiVersion": manifest["apiVersion"],
@@ -73,10 +110,19 @@ def build_plugin(plugin_dir: pathlib.Path) -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--sign-key",
+        default=os.environ.get("FQ_PLUGIN_SIGN_KEY", ""),
+        help="Optional Ed25519 private key PEM to attach manifest.sig",
+    )
+    args = parser.parse_args()
+    sign_key = pathlib.Path(args.sign_key) if args.sign_key else None
+
     entries = []
     for sub in sorted(PLUGINS_DIR.iterdir()):
         if sub.is_dir() and (sub / "Cargo.toml").is_file():
-            entries.append(build_plugin(sub))
+            entries.append(build_plugin(sub, sign_key))
     if not entries:
         raise RuntimeError("No plugins found under plugins/")
 

@@ -1,32 +1,28 @@
 # novel-sound-plugins
 
-什锦铺（`fqapp`）官方与社区书源插件分发仓库。
+什锦铺（`novel-sound` / `fqapp`）官方与社区 ZIP 书源插件分发仓库。
 
-## 仓库结构
+## 已开源官方示例插件（覆盖五类媒体）
 
-```text
-novel-sound-plugins/
-├── plugins/
-│   └── <plugin_id>/
-│       ├── Cargo.toml
-│       ├── src/lib.rs
-│       └── manifest.template.json
-├── dist/
-│   └── <plugin_id>.zip          # CI 自动构建的插件分发包
-├── scripts/
-│   └── build_all.py             # 编译 wasm、打包 ZIP、计算 SHA-256 并更新 index.json
-├── index.json                   # 插件商店索引
-├── revoked.json                 # 吊销名单（客户端拉取后自动禁用并提示用户）
-└── .github/workflows/
-    └── build-plugins.yml        # push/PR 自动构建与校验
+| 插件 ID | 名称 | 覆盖能力 | 说明 |
+| --- | --- | --- | --- |
+| `org.fqapp.novel_official` | 官方全媒体书源 | `home`, `search`, `categories`, `rankings`, `detail`, `chapters`, `content`, `bookReviews`, `audio`, `drama`, `motion_comic`, `comic` | 完整参考实现：覆盖小说/听书/短剧/漫剧/漫画五类频道与全链阅读 |
+| `org.fqapp.audio_official` | 官方听书书源 | `home`, `audio`, `detail`, `chapters` | 听书专精示例（`tab_type=5`） |
+| `org.fqapp.short_drama_discover` | 短剧题材发现 | `discover`, `drama` | 短剧 8 维题材发现示例（未声明搜索/榜单/评论，可用于验证能力降级） |
+| `org.fqapp.motion_comic_official` | 官方漫剧书源 | `home`, `motion_comic`, `detail` | 漫剧专精示例（`tab_type=24`） |
+| `org.fqapp.comic_official` | 官方漫画书源 | `home`, `comic`, `detail`, `chapters` | 漫画专精示例（`tab_type=9`） |
+
+## 信任与签名规则（去强制签名）
+
+- **第三方插件警告后可装**：不强制要求 Ed25519 签名。未签名 ZIP 手动导入或经商店安装时，客户端会展示第三方风险警告、权限清单与核心代签高亮提示，用户确认后即可安装。
+- **官方签名仅作身份标识**：官方插件可附带 `manifest.sig`（Ed25519 签名）与 `publisher` 字段，客户端展示「官方签名」徽章，但不绕过 `wasmi` 沙箱、域名白名单或限频。
+- **存储与会话隔离**：宿主按 `(plugin_id, publisher)` 命名空间隔离私有 KV 与会话，绝不接触宿主真实账号登录态。
+
+## 本地构建与打包
+
+完整构建、签名与验证说明见 [`BUILDING.md`](BUILDING.md)。快速构建全部插件并更新 `index.json`：
+
+```bash
+rustup target add wasm32-wasip1
+python scripts/build_all.py
 ```
-
-## 提交与审核规则
-
-1. **目录与 ID**：每个插件独立放在 `plugins/<plugin_id>/`，`<plugin_id>` 需符合 `^[a-z0-9][a-z0-9._-]{2,63}$`。
-2. **源码可复现**：仅接受源码 PR，不接受直接提交闭源 `.wasm` 或手工打包的 `.zip`；所有产物由 GitHub Actions 从源码编译并写入 `dist/` 与 `index.json`。
-3. **权限最小化**：必须在 `manifest.template.json` 中如实声明 `permissions.httpHosts` 与 `permissions.signedRequestHosts`（代签域名仅允许精确主机名，禁止通配符）。
-4. **信任标记口径**：
-   - `official`（官方）：维护者审核源码并由本仓库 CI 构建，**仅代表出品与审校标识**，不绕过沙箱与域名白名单。
-   - `community`（社区）：社区提交并经基本安全检查，客户端安装时照常展示第三方风险警告与核心代签高亮提示。
-5. **吊销机制**：若已发布插件存在恶意行为、滥用代签或严重故障，维护者将其 `id` 写入 `revoked.json`，客户端拉取后自动禁用并向用户展示吊销原因。
